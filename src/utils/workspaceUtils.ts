@@ -9,7 +9,8 @@ export const getCurrentOpenFile = (plugin: FileLinksHelperPlugin) : DvPage | und
     const path = mostRecent.path;
     const nfcPath = path.normalize('NFC');
     const nfdPath = path.normalize('NFD');
-    const page = getAPI().page(path) ?? getAPI().page(nfcPath) ?? getAPI().page(nfdPath);
+    const api = getAPI();
+    const page = api.page(path) ?? api.page(nfcPath) ?? api.page(nfdPath);
     expandPage(page, plugin.settings)
     return page;
   }
@@ -29,7 +30,8 @@ export const getFileFromLeaf = (leaf: WorkspaceLeaf | undefined, plugin: FileLin
       const path = file.path;
       const nfcPath = path.normalize('NFC');
       const nfdPath = path.normalize('NFD');
-      const page = getAPI().page(path) ?? getAPI().page(nfcPath) ?? getAPI().page(nfdPath);
+      const api = getAPI();
+      const page = api.page(path) ?? api.page(nfcPath) ?? api.page(nfdPath);
       expandPage(page, plugin.settings)
       return page;
     }
