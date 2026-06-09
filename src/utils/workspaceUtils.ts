@@ -7,7 +7,9 @@ export const getCurrentOpenFile = (plugin: FileLinksHelperPlugin) : DvPage | und
   const mostRecent = plugin.app.workspace.getActiveFile();
   if (mostRecent) {
     const path = mostRecent.path;
-    const page = getAPI().page(path) ?? getAPI().page(path.normalize('NFC')) ?? getAPI().page(path.normalize('NFD'));
+    const nfcPath = path.normalize('NFC');
+    const nfdPath = path.normalize('NFD');
+    const page = getAPI().page(path) ?? getAPI().page(nfcPath) ?? getAPI().page(nfdPath);
     expandPage(page, plugin.settings)
     return page;
   }
@@ -25,7 +27,9 @@ export const getFileFromLeaf = (leaf: WorkspaceLeaf | undefined, plugin: FileLin
     if ('file' in leaf.view && (leaf.view as any).file instanceof TFile) {
       const file = (leaf.view as any).file;
       const path = file.path;
-      const page = getAPI().page(path) ?? getAPI().page(path.normalize('NFC')) ?? getAPI().page(path.normalize('NFD'));
+      const nfcPath = path.normalize('NFC');
+      const nfdPath = path.normalize('NFD');
+      const page = getAPI().page(path) ?? getAPI().page(nfcPath) ?? getAPI().page(nfdPath);
       expandPage(page, plugin.settings)
       return page;
     }

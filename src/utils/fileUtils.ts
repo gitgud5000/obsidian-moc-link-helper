@@ -63,7 +63,7 @@ export const expandPage = (
       .map((u) => dv.page(u.path))
       .filter((p) => !!p) ?? [];
 
-  page.outPages = [...new Set(page.file.outlinks.filter((l: DvLink) => l != null).map((l: DvLink) => l.path))]
+  page.outPages = [...new Set(page.file.outlinks.filter((l: DvLink) => l != null && !!l.path).map((l: DvLink) => l.path))]
     .map((p: string) => dv.page(p))
     .map((p: DvPage) => {
       if (isActiveParentFile) {
@@ -73,7 +73,7 @@ export const expandPage = (
     })
     .filter((p: DvPage) => !!p);
 
-  page.inPages = [...new Set(page.file.inlinks.filter((l: DvLink) => l != null).map((l: DvLink) => l.path))]
+  page.inPages = [...new Set(page.file.inlinks.filter((l: DvLink) => l != null && !!l.path).map((l: DvLink) => l.path))]
     .map((p: string) => dv.page(p))
     .map((p: DvPage) => {
       if (isActiveParentFile) {
