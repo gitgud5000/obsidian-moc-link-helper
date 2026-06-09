@@ -59,11 +59,11 @@ export const expandPage = (
 
   page.upFiles =
     pageUpProp
-      .filter((u) => !!u.path && typeof u.path === 'string')
+      .filter((u) => u != null && !!u.path && typeof u.path === 'string')
       .map((u) => dv.page(u.path))
       .filter((p) => !!p) ?? [];
 
-  page.outPages = [...new Set(page.file.outlinks.map((l: DvLink) => l.path))]
+  page.outPages = [...new Set(page.file.outlinks.filter((l: DvLink) => l != null).map((l: DvLink) => l.path))]
     .map((p: string) => dv.page(p))
     .map((p: DvPage) => {
       if (isActiveParentFile) {
@@ -73,7 +73,7 @@ export const expandPage = (
     })
     .filter((p: DvPage) => !!p);
 
-  page.inPages = [...new Set(page.file.inlinks.map((l: DvLink) => l.path))]
+  page.inPages = [...new Set(page.file.inlinks.filter((l: DvLink) => l != null).map((l: DvLink) => l.path))]
     .map((p: string) => dv.page(p))
     .map((p: DvPage) => {
       if (isActiveParentFile) {
@@ -92,6 +92,7 @@ export const expandPage = (
   if (isActiveParentFile) {
     const nrOfOutOccurances: { [key: string]: number } = {};
     page.file.outlinks.forEach((out: DvLink) => {
+      if (!out || !out.path) return;
       if (!nrOfOutOccurances[out.path]) {
         nrOfOutOccurances[out.path] = 0;
       }
