@@ -6,7 +6,10 @@ import FileLinksHelperPlugin from '../main';
 export const getCurrentOpenFile = (plugin: FileLinksHelperPlugin) : DvPage | undefined => {
   const mostRecent = plugin.app.workspace.getActiveFile();
   if (mostRecent) {
-    const page = getAPI().page(mostRecent.path);
+    const path = mostRecent.path;
+    const nfcPath = path.normalize('NFC');
+    const nfdPath = path.normalize('NFD');
+    const page = getAPI().page(path) ?? getAPI().page(nfcPath) ?? getAPI().page(nfdPath);
     expandPage(page, plugin.settings)
     return page;
   }
@@ -23,7 +26,10 @@ export const getFileFromLeaf = (leaf: WorkspaceLeaf | undefined, plugin: FileLin
   if (leaf.view.getViewType() === 'markdown') {
     if ('file' in leaf.view && (leaf.view as any).file instanceof TFile) {
       const file = (leaf.view as any).file;
-      const page = getAPI().page(file.path);
+      const path = file.path;
+      const nfcPath = path.normalize('NFC');
+      const nfdPath = path.normalize('NFD');
+      const page = getAPI().page(path) ?? getAPI().page(nfcPath) ?? getAPI().page(nfdPath);
       expandPage(page, plugin.settings)
       return page;
     }
